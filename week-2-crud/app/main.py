@@ -42,3 +42,19 @@ async def get_task(id: int):
             return t
     return JSONResponse(status_code=404, content={"error": f"Task {id} not found"})
                
+@app.post("/tasks")
+async def create_task(new_task: dict):
+    # check if the new task does have an unkown field submitted
+    if any(key not in ["title", "done"] for key in new_task.keys()):
+        raise HTTPException(status_code=400, detail="Unknown field submitted")
+   
+    if not new_task.get("title") or str(new_task.get("title")).strip() == "":
+        raise HTTPException(status_code=400, detail="Title is required")
+    
+    new_task["id"] = len(task) + 1
+    new_task["done"] = False
+    task.append(new_task)
+  
+    return JSONResponse(status_code=201, content=new_task)
+
+    
