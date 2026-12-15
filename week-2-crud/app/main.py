@@ -18,7 +18,7 @@ async def root():
 
 @app.get("/health")
 async def health():
-    return {"status": "healthy"}
+    return {"status": "ok"}
 
 
 @app.get("/tasks")
@@ -90,5 +90,5 @@ async def delete_task(id: int):
     for t in task:
         if t["id"] == id:
             task.remove(t)
-            return JSONResponse(status_code=200, content={"message": f"Task {id} deleted"})
+            return JSONResponse(status_code=204, content=None)
     return JSONResponse(status_code=404, content={"error": f"Task {id} not found"})
