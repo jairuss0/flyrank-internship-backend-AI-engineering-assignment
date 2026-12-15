@@ -46,7 +46,7 @@ async def create_task(new_task: dict):
     if not new_task.get("title") or str(new_task.get("title")).strip() == "":
         raise HTTPException(status_code=400, detail="Title is required")
 
-    new_task["id"] = len(task) + 1
+    new_task["id"] = max([t["id"] for t in task], default=0) + 1 
     new_task["done"] = False
     task.append(new_task)
 
