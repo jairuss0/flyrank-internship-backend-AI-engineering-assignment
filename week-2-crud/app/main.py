@@ -8,25 +8,28 @@ task = [
     {"id": 3, "title": "Task 3", "done": False},
 ]
 
-app = FastAPI()
+app = FastAPI(
+    title="Assignment: Week 2 CRUD API",
+    description="author: Castalla, version: 1.0",
+)
 
 
-@app.get("/")
+@app.get("/", summary="Root Endpoint", description="Returns the name and version of the API.", tags=["Root"])
 async def root():
     return {"name": "Task API", "version": "1.0", "endpoints": ["/tasks"]}
 
 
-@app.get("/health")
+@app.get("/health", summary="Health Check", description="Returns the health status of the API.", tags=["Health"])
 async def health():
     return {"status": "ok"}
 
 
-@app.get("/tasks")
+@app.get("/tasks", summary="Get all tasks", description="Returns a list of all tasks in the system.", tags=["Tasks"])
 async def get_tasks():
     return task
 
 
-@app.get("/tasks/{id}")
+@app.get("/tasks/{id}", summary="Get a task by ID", description="Returns a specific task by its ID.", tags=["Tasks"])
 async def get_task(id: int):
     for t in task:
         if t["id"] == id:
@@ -34,7 +37,7 @@ async def get_task(id: int):
     return JSONResponse(status_code=404, content={"error": f"Task {id} not found"})
 
 
-@app.post("/tasks")
+@app.post("/tasks", summary="Create a new task", description="Creates a new task in the system.", tags=["Tasks"])
 async def create_task(new_task: dict):
     # check if the new task does have an unkown field submitted
     if any(key not in ["title", "done"] for key in new_task.keys()):
@@ -50,7 +53,7 @@ async def create_task(new_task: dict):
     return JSONResponse(status_code=201, content=new_task)
 
 
-@app.put("/tasks/{id}")
+@app.put("/tasks/{id}", summary="Update a task", description="Updates an existing task in the system.", tags=["Tasks"])
 async def update_task(id: int, updated_task: dict):
 
     if id not in [t["id"] for t in task]:
@@ -85,7 +88,7 @@ async def update_task(id: int, updated_task: dict):
             newtask = t
     return JSONResponse(status_code=200, content=newtask)
 
-@app.delete("/tasks/{id}")
+@app.delete("/tasks/{id}", summary="Delete a task", description="Deletes an existing task from the system.", tags=["Tasks"])
 async def delete_task(id: int):
     for t in task:
         if t["id"] == id:
